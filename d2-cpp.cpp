@@ -1,8 +1,3 @@
-/**
-g++ d2-cpp.cpp -o d2-cpp.exe -Wall -std=c++20 -O3 2> err.txt && d2-cpp.exe < d2-input.txt > OUT
-g++ d2-cpp.cpp -o d2-cpp.exe -Wall -std=c++20 -O3 2> err.txt && d2-cpp.exe < test.txt > OUT
-**/
-
 #include <bits/stdc++.h>
 using namespace std;
 #define all(x) (x).begin(), (x).end()
@@ -11,7 +6,6 @@ using ll = long long;
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
-
 
 	/**
 	string s; cin >> s;
