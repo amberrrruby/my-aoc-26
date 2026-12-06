@@ -127,24 +127,23 @@ def part_2():
 
     # Get the identity of the 4 corners.
     corners = 0
-    while corners < 2:
-        queue = deque([(1, 0)])
+    queue = deque([(1, 0)])
 
-        visited = set()
-        visited.add(1)
+    visited = set()
+    visited.add(1)
 
-        while queue:
-            nd, dist = queue.popleft()
-            if len(adj_list[nd]) == 2:
-                corners += 1
-                print(f"corner {corners} - side ({nd}) <--{dist}--> {1}")
-                if corners == 4:
-                    break
+    while queue:
+        nd, dist = queue.popleft()
+        if len(adj_list[nd]) == 2:
+            corners += 1
+            print(f"corner {corners} - corner ({nd}) <--{dist}--> {1}")
+            if corners == 4:
+                break
 
-            for nb in adj_list[nd]:
-                if nb not in visited:
-                    visited.add(nb)
-                    queue.append((nb, dist + 1))
+        for nb in adj_list[nd]:
+            if nb not in visited:
+                visited.add(nb)
+                queue.append((nb, dist + 1))
 
     # (60, 26): 1306
     # (20, 26): 71
