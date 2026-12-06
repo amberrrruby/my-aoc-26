@@ -14,7 +14,7 @@ fs =
     , (`div` 3)
     , \x -> 10 * x + 5
     , \x -> 10 * x + 9
-    , \x -> read $ showOct (x :: Int) ""
+    , \x -> read $ showOct x ""
     , (`div` 10)
     ]
 
@@ -24,9 +24,8 @@ solve :: Int -> Int -> HS.HashSet Int
 solve 3 curr = HS.singleton curr
 solve picked curr =
     HS.unions
-        [ solve (picked + 1) (f curr)
-        | f <- fs
-        ]
+        [ solve (picked + 1) (f curr) | f <- fs ]
+
 
 part1 :: IO ()
 part1 = do
