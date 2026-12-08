@@ -1,0 +1,98 @@
+12345678
+12345678
+
+123456781
+123456789
+
+12345678132
+123456789AB
+
+12345678132543
+123456789ABCDE
+
+123456781325437654
+12345678132543765418765
+12345678132543765418765231876
+123456781325437654187652318764523187
+12345678132543765418765231876452318773452318
+12345678132543765418765231876452318773452318567345231
+
+1-indexed
+
+tri(it) = it * it+1 / 2.
+
+it = 1
+s[9] = s[1]
+
+it = 2
+s[8 + tri(it) - (it - 1)] = s[2 * it - 1]  (s[10] = s[3])
+s[8 + tri(it) - 0]        = s[2 * it - it] (s[11] = s[2])
+
+it = 3
+s[8 + tri(it) - (it - 1)] = s[2 * it - 1] (s[12] = s[5])
+s[8 + tri(it) - 1]        = s[2 * it - 2]  (s[13] = s[4])
+s[8 + tri(it) - 0]        = s[2 * it - it]  (s[14] = s[3])
+
+it = 4
+s[8 + tri(it) - (it - 1)] = s[2 * it - 1] (s[15] = s[7])
+s[8 + tri(it) - 2]        = s[2 * it - 2]  (s[16] = s[6])
+s[8 + tri(it) - 1]        = s[2 * it - 3]  (s[17] = s[5])
+s[8 + tri(it) - 0]        = s[2 * it - it]  (s[18] = s[4])
+
+it = 5
+s[8 + tri(it) - (it - 1)] = s[2 * it - 1] (s[19] = s[9])
+s[8 + tri(it) - 3]        = s[2 * it - 2]  (s[20] = s[8])
+s[8 + tri(it) - 2]        = s[2 * it - 3]  (s[21] = s[7])
+s[8 + tri(it) - 1]        = s[2 * it - 4]  (s[22] = s[6])
+s[8 + tri(it) - 0]        = s[2 * it - it]  (s[23] = s[5])
+23 - 8 = 15. 5 * 6 / 2 = 15.
+
+it = 6
+s[8 + tri(it) - (it - 1)] = s[2 * it - 1] (s[24] = s[11])
+s[8 + tri(it) - 4]        = s[2 * it - 2]  (s[25] = s[10])
+s[8 + tri(it) - 3]        = s[2 * it - 3]  (s[26] = s[9])
+s[8 + tri(it) - 2]        = s[2 * it - 4]  (s[27] = s[8])
+s[8 + tri(it) - 1]        = s[2 * it - 5]  (s[28] = s[7])
+s[8 + tri(it) - 0]        = s[2 * it - it]  (s[29] = s[6])
+29 - 8 = 21. 6 * 7 / 2 = 21.
+(<=> i * i+1 = 2n - 2SEEDLEN; 1/2 i2 + 1/2 i + SEEDLEN - n = 0)
+=> we can calculate an i upper bound:
+i = (-1 + round up sqrt (1 - 8SEEDLEN + 8n)) /2
+
+shouldn't be the negative root.
+n = 24, i = 1 (assumed)
+it = 1/2 + sqrt(1/4 - 16 - 2 + 48) = 1/2 + 11/2 => it = 6
+smaller n = 2 * it - i = 11.
+
+n = 24, i = 3 (assumed that will fail)
+it = 1/2 + sqrt(1 - 64 - 24 + 192)/2 = ... + sqrt(105)/2 (fail)
+
+
+n = 11, i = 2 (assumed)
+it = 1/2 + 3/2 = 2
+smaller n = 2 * it - i = 2. (solved yay!)
+
+
+s[8 + tri(it) - (it - i)] = s[2 * it - i] i in 1..=it
+N = 8 + tri(it) - it + i (= 2 * it - i).
+i is bounded
+
+(<=> SEEDLEN + it2 / 2 - it / 2 + i must be integral)
+<=> SEEDLEN + it2 / 2 - it / 2 + i - N = 0
+<=> 1/2 it2 + -1/2 it + (SEEDLEN+i-N) = 0
+<=> it = 1/2 + sqrt (1/4 - 2(SEEDLEN+i-N))
+<=> it = 1/2 + sqrt (1/4 - 2SEEDLEN - 2i + 2N)
+<=> it = ... sqrt (1/4 - 8SEEDLEN/4 - 8i/4 + 8N/4)
+<=> (1 - 8SEEDLEN - 8i + 8N) must be an odd square number,
+	so 1 + (...) would come out even:
+	it = (THIS SHOULD BE EVEN) / 2.
+
+
+solve n: -> Option Int
+	try solving for integer `it` in N = 8 + tri(it) - it + i
+	solved_it <- `solution above`
+	set N to a shrinked N: N <- 2 * `solved_it` - i
+	if res := solve smallern is not None:
+		return res
+
+8 + (it * it+1 / 2) - it + 1 = 2 * it - it
